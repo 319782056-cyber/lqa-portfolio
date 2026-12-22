@@ -36,7 +36,7 @@ jobs:
         run: |
           echo "Generated HTML files:"
           find dist/client -type f -name '*.html' -print
-          test -n "$(find dist/client -type f -name '*.html' -print -quit)"
+          test -s dist/client/index.html
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
