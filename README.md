@@ -51,6 +51,16 @@
 - TypeScript
 - Cloudflare Workers
 
+## GitHub Pages 备用访问
+
+项目保留 Cloudflare Workers 作为主部署方式，并额外提供 GitHub Pages 静态备用站点。该站点使用同一套前端页面与模拟数据，不需要 Cloudflare Worker、D1 或 Images 绑定。
+
+- 备用地址：`https://319782056-cyber.github.io/lqa-portfolio/`
+- 推送到 `main` 后，GitHub Actions 会自动构建并发布静态站点。
+- GitHub Pages 构建通过 `GITHUB_PAGES=true` 单独启用静态导出和仓库子路径；常规 Cloudflare 构建不受影响。
+- GitHub Pages 首次启用时，需要在仓库 **Settings → Pages → Build and deployment → Source** 中选择 **GitHub Actions**。
+- 静态备用站点仅支持浏览器端功能；依赖请求时 Worker 的功能不属于此备用部署范围。
+
 ## 本地运行
 
 需要 Node.js 22.13 或更高版本。
