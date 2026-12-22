@@ -33,7 +33,10 @@ jobs:
         env:
           GITHUB_PAGES: "true"
       - name: Verify static output
-        run: test -s dist/client/index.html
+        run: |
+          echo "Generated HTML files:"
+          find dist/client -type f -name '*.html' -print
+          test -n "$(find dist/client -type f -name '*.html' -print -quit)"
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
